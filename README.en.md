@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.md)
 
-[![ClawHub](https://img.shields.io/badge/ClawHub-BreadKid%2Fflat--marker--card-D9463E?logo=github&labelColor=1a1a1a)](https://clawhub.ai/BreadKid/flat-marker-card) [![ModelScope](https://img.shields.io/badge/ModelScope-breadykid%2Fflat--marker--card-6B4FBB?logo=github&labelColor=1a1a1a)](https://modelscope.cn/skills/breadykid/flat-marker-card) [![GitHub](https://img.shields.io/badge/GitHub-BreadKid%2Fflat--marker--card-181717?logo=github)](https://github.com/BreadKid/flat-marker-card) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![ClawHub](https://img.shields.io/badge/ClawHub-BreadKid%2Fflat--marker--card-D9463E?logo=github&labelColor=1a1a1a)](https://clawhub.ai/BreadKid/flat-marker-card) [![ModelScope](https://img.shields.io/badge/ModelScope-breadykid%2Fflat--marker--card-6B4FBB?logo=github&labelColor=1a1a1a)](https://modelscope.cn/skills/breadykid/flat-marker-card) [![SkillHub](https://img.shields.io/badge/SkillHub-indiv--breadykid%2Fflat--marker--card-1E6FFF?logo=github&labelColor=1a1a1a)](https://skillhub.cn/skills/indiv-breadykid/flat-marker-card) [![GitHub](https://img.shields.io/badge/GitHub-BreadKid%2Fflat--marker--card-181717?logo=github)](https://github.com/BreadKid/flat-marker-card) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Reproduces a "flat-color acrylic / marker greeting-card" art style using AI image generation plus deterministic Python post-processing, and ships two companion deliverables:
 
@@ -31,6 +31,7 @@ npx skills add BreadKid/flat-marker-card
 
 - ClawHub: https://clawhub.ai/BreadKid/flat-marker-card (the CN mirror at mirror-cn.clawhub.com syncs automatically)
 - ModelScope: https://modelscope.cn/skills/breadykid/flat-marker-card (compatible with OpenClaw / QoderWork / WorkBuddy, zip download available)
+- Tencent SkillHub: https://skillhub.cn/skills/indiv-breadykid/flat-marker-card (free skill, `skillhub install`)
 
 Or copy this directory into your agent's skills folder (see the table below).
 

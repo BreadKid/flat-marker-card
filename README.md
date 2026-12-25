@@ -2,7 +2,7 @@
 
 [English](README.en.md) | **简体中文**
 
-[![ClawHub](https://img.shields.io/badge/ClawHub-BreadKid%2Fflat--marker--card-D9463E?logo=github&labelColor=1a1a1a)](https://clawhub.ai/BreadKid/flat-marker-card) [![ModelScope](https://img.shields.io/badge/ModelScope-breadykid%2Fflat--marker--card-6B4FBB?logo=github&labelColor=1a1a1a)](https://modelscope.cn/skills/breadykid/flat-marker-card) [![GitHub](https://img.shields.io/badge/GitHub-BreadKid%2Fflat--marker--card-181717?logo=github)](https://github.com/BreadKid/flat-marker-card) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![ClawHub](https://img.shields.io/badge/ClawHub-BreadKid%2Fflat--marker--card-D9463E?logo=github&labelColor=1a1a1a)](https://clawhub.ai/BreadKid/flat-marker-card) [![ModelScope](https://img.shields.io/badge/ModelScope-breadykid%2Fflat--marker--card-6B4FBB?logo=github&labelColor=1a1a1a)](https://modelscope.cn/skills/breadykid/flat-marker-card) [![SkillHub](https://img.shields.io/badge/SkillHub-indiv--breadykid%2Fflat--marker--card-1E6FFF?logo=github&labelColor=1a1a1a)](https://skillhub.cn/skills/indiv-breadykid/flat-marker-card) [![GitHub](https://img.shields.io/badge/GitHub-BreadKid%2Fflat--marker--card-181717?logo=github)](https://github.com/BreadKid/flat-marker-card) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 用 AI 生图 + 确定性 Python 后处理，复刻一套「丙烯/马克笔纯色平涂简笔画」贺卡画风，并输出两张配套交付物：
 
@@ -31,6 +31,7 @@ npx skills add BreadKid/flat-marker-card
 
 - ClawHub：https://clawhub.ai/BreadKid/flat-marker-card（国内镜像 mirror-cn.clawhub.com 自动同步）
 - 魔搭 ModelScope：https://modelscope.cn/skills/breadykid/flat-marker-card（兼容 OpenClaw / QoderWork / WorkBuddy，可直接下 zip）
+- 腾讯 SkillHub：https://skillhub.cn/skills/indiv-breadykid/flat-marker-card（免费 Skill，`skillhub install` 一键装）
 
 或手动把本目录放到 Agent 的 skills 目录（各 Agent 的具体位置见下表）。
 
