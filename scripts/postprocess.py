@@ -72,6 +72,32 @@ def parse_swatches(spec):
     return out
 
 
+def wrap_text(text, font, draw, max_w):
+    """Greedy word-wrap that also breaks CJK strings (no spaces) by character."""
+    words = text.split(' ')
+    if len(words) > 1:
+        lines, cur = [], ''
+        for wd in words:
+            trial = (cur + ' ' + wd).strip()
+            if draw.textlength(trial, font=font) <= max_w or not cur:
+                cur = trial
+            else:
+                lines.append(cur); cur = wd
+        if cur:
+            lines.append(cur)
+        return lines
+    # CJK: no spaces — break per character
+    lines, cur = [], ''
+    for ch in text:
+        if draw.textlength(cur + ch, font=font) <= max_w or not cur:
+            cur += ch
+        else:
+            lines.append(cur); cur = ch
+    if cur:
+        lines.append(cur)
+    return lines
+
+
 def cmd_swatches(args):
     src = Image.open(args.input).convert('RGB')
     w, h = src.size
@@ -97,8 +123,18 @@ def cmd_swatches(args):
     # Separator line
     d.line([(0, h), (w, h)], fill=(214, 208, 196), width=max(2, int(1.5 * u)))
 
-    title_text = args.title or f'丙烯颜料色卡与叠色顺序（1 → {n} 依次上色）'
-    note_text = args.note or '丙烯颜料不透明可覆盖，所以按 1→N 顺序叠色：先铺大背景，再画主体与局部，白色提亮靠后，金点/星星最后点缀；每层干透再叠下一层'
+    lang = (args.lang or 'zh').lower()
+    if lang.startswith('en'):
+        default_title = f'Acrylic Paint Palette & Layering Order (paint 1 → {n} in sequence)'
+        default_note = ('Acrylic is opaque and covers what is beneath, so layer strictly in order: '
+                        'largest background first, then the subject and details, white highlights late, '
+                        'gold dots and stars last. Let each layer dry before the next.')
+    else:
+        default_title = f'丙烯颜料色卡与叠色顺序（1 → {n} 依次上色）'
+        default_note = '丙烯颜料不透明可覆盖，所以按 1→N 顺序叠色：先铺大背景，再画主体与局部，白色提亮靠后，金点/星星最后点缀；每层干透再叠下一层'
+    title_text = args.title or default_title
+    note_text = args.note or default_note
+
     f_title = load_font(int(20 * u))
     f_note = load_font(int(12.5 * u))
     f_label = load_font(int(15.5 * u))
@@ -106,8 +142,23 @@ def cmd_swatches(args):
     ink = (42, 39, 36)
     sub_ink = (112, 106, 96)
 
+    # Wrap the note to the canvas width so long English text does not run off the edge.
+    note_lines = wrap_text(note_text, f_note, d, max(200, int(w - 2 * pad_x)))
+    note_line_h = int(17 * u)
+    if len(note_lines) > 1:
+        # push chips down to make room for the extra lines
+        extra = (len(note_lines) - 1) * note_line_h
+        chip_y += extra
+        label_y += extra
+        band_h = int(label_y + 36 * u)
+        canvas = Image.new('RGB', (w, h + band_h), band_bg)
+        canvas.paste(src, (0, 0))
+        d = ImageDraw.Draw(canvas)
+        d.line([(0, h), (w, h)], fill=(214, 208, 196), width=max(2, int(1.5 * u)))
+
     d.text((pad_x, h + title_y), title_text, font=f_title, fill=ink)
-    d.text((pad_x, h + sub_y), note_text, font=f_note, fill=sub_ink)
+    for i, line in enumerate(note_lines):
+        d.text((pad_x, h + sub_y + i * note_line_h), line, font=f_note, fill=sub_ink)
 
     gap = 14 * u
     inner_w = w - 2 * pad_x
@@ -476,6 +527,9 @@ def main():
     p4.add_argument('--swatches', required=True, help='"颜色名:#HEX;颜色名:#HEX" listed IN painting order 1..N')
     p4.add_argument('--title', default='')
     p4.add_argument('--note', default='')
+    p4.add_argument('--lang', default='zh', choices=['zh', 'en'],
+                    help='language for default title/note text and the "painting order" phrasing (default zh). '
+                         'Ignored when --title/--note are given.')
     p4.add_argument('--preview', default='', help='optional path to save preview JPG')
     _add_size_args(p4)
     p4.set_defaults(func=cmd_swatches)

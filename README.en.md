@@ -64,16 +64,18 @@ Grids, stars and swatch strips are all drawn by `scripts/postprocess.py`; the mo
 python3 scripts/postprocess.py prep      --input <img> [--out-dir <dir>]        # JPG <4.5MB + 1200px preview
 python3 scripts/postprocess.py decorate  --input <img> --output <img> --stars "nx,ny,r,rot;..." --star-color "#D89F2C|sample@nx,ny" [--dots ...]
 python3 scripts/postprocess.py grid      --input <line> --output <img> --grid-n 3 [--stars ...] [--preview <jpg>]
-python3 scripts/postprocess.py swatches  --input <square> --output <img> --swatches "Red:#C8292E;Green:#227944;..." [--note "..."] [--preview <jpg>]
+python3 scripts/postprocess.py swatches  --input <square> --output <img> --swatches "Red:#C8292E;Green:#227944;..." [--note "..."] [--lang zh|en] [--preview <jpg>]
 ```
 
 Coordinates are 0–1000 normalized. The order you list `--swatches` in is the painting order.
+
+**Language**: the skill is bilingual. When you interact entirely in English the agent switches the swatch strip to English — `--lang en` for the title and default note, English `--swatches` names, and an English `--note`. Mixed Chinese/English input keeps Chinese. English notes are longer, so the script wraps them and grows the band by a line; the artwork stays square.
 
 **Output size control**: `decorate` / `grid` / `swatches` all accept `--max-px` (long-edge cap, default 1600) and `--max-kb`. For `.jpg` output `--max-kb` is a hard budget (quality steps down to q40); for `.png` it only warns — the paper texture and 1–2px grid lines in this style do not survive palette quantization, and a PNG shrunk below ~1200px is useless as a tracing guide. A 1600px JPG is roughly 250KB vs ~1.2MB for PNG; both print fine at A4.
 
 ## Notes
 
-- The skill body and prompts are written in Chinese; the swatch labels and painting instructions are rendered in Chinese by default. Pass `--title` / `--note` to `swatches` and your own `--swatches "Name:#HEX;..."` names to localize the strip.
+- The swatch strip is bilingual: pass `--lang en` (the agent does this automatically when you write in English) plus English `--swatches` names and `--note`. The prompts in `references/prompts.md` are already English; the SKILL.md body is Chinese.
 - ClawHub publishes everything under MIT-0. This repo is MIT; see `LICENSE`.
 
 ## License

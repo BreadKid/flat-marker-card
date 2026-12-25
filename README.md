@@ -64,10 +64,12 @@ npx skills add BreadKid/flat-marker-card
 python3 scripts/postprocess.py prep      --input <图> [--out-dir <dir>]        # 压 JPG + 1200px 预览
 python3 scripts/postprocess.py decorate  --input <图> --output <图> --stars "nx,ny,r,rot;..." --star-color "#D89F2C|sample@nx,ny" [--dots ...]
 python3 scripts/postprocess.py grid      --input <线稿> --output <图> --grid-n 3 [--stars ...] [--preview <jpg>]
-python3 scripts/postprocess.py swatches  --input <方形图> --output <图> --swatches "红:#C8292E;绿:#227944;..." [--note "..."] [--preview <jpg>]
+python3 scripts/postprocess.py swatches  --input <方形图> --output <图> --swatches "红:#C8292E;绿:#227944;..." [--note "..."] [--lang zh|en] [--preview <jpg>]
 ```
 
 坐标都是 0–1000 归一化，`--swatches` 的书写顺序就是上色顺序。
+
+**语言**：`--lang en` 把色卡条标题和默认提示切成英文；配合英文的 `--swatches` 名称和 `--note` 就是整条英文色卡。SKILL.md 里的规则是：用户全程英文交互时 Agent 自动切英文，中英混输保持中文。英文文案更长，脚本会自动换行并把色卡带撑高。
 
 **体积控制**：`decorate` / `grid` / `swatches` 都接受 `--max-px`（长边像素上限，默认 1600）和 `--max-kb`。输出 `.jpg` 时 `--max-kb` 是硬预算（自动降质量）；输出 `.png` 时只警告不缩——这个画风的纸纹和 1–2px 网格线经不起量化。1600px 的 JPG 约 250KB，PNG 约 1.2MB，打印 A4 都够用。
 
