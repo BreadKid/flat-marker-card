@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README.md)
 
+[![ClawHub](https://img.shields.io/badge/ClawHub-BreadKid%2Fflat--marker--card-D9463E?logo=github&labelColor=1a1a1a)](https://clawhub.ai/BreadKid/flat-marker-card) [![ModelScope](https://img.shields.io/badge/ModelScope-breadykid%2Fflat--marker--card-6B4FBB?logo=github&labelColor=1a1a1a)](https://modelscope.cn/skills/breadykid/flat-marker-card) [![GitHub](https://img.shields.io/badge/GitHub-BreadKid%2Fflat--marker--card-181717?logo=github)](https://github.com/BreadKid/flat-marker-card) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Reproduces a "flat-color acrylic / marker greeting-card" art style using AI image generation plus deterministic Python post-processing, and ships two companion deliverables:
 
 1. **Color artwork (成品_填色.jpg)** — a 1:1 flat-color illustration (5–7 colors, no black outlines, no shading) with a **numbered acrylic paint swatch strip** appended below. The 1→N badge on each chip is the painting order — acrylic is opaque and covers underlying layers, so the order matters.
@@ -20,9 +22,15 @@ Left: square artwork + numbered acrylic swatch strip (1→7 = painting order). R
 ## Install
 
 ```bash
-# Any SKILL.md-capable agent (Claude Code / Codex / Cursor / OpenCode / Gemini CLI / OpenClaw / Hermes / ...)
+# OpenClaw (one command from ClawHub)
+openclaw skills install @BreadKid/flat-marker-card
+
+# Any SKILL.md-capable agent (Claude Code / Codex / Cursor / OpenCode / Gemini CLI / Hermes / ...)
 npx skills add BreadKid/flat-marker-card
 ```
+
+- ClawHub: https://clawhub.ai/BreadKid/flat-marker-card (the CN mirror at mirror-cn.clawhub.com syncs automatically)
+- ModelScope: https://modelscope.cn/skills/breadykid/flat-marker-card (compatible with OpenClaw / QoderWork / WorkBuddy, zip download available)
 
 Or copy this directory into your agent's skills folder (see the table below).
 
